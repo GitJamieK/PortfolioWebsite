@@ -3,7 +3,7 @@
   const root = document.documentElement;
   const toggleButton = document.getElementById("theme-toggle");
   const navToggle = document.getElementById("nav-toggle");
-  const mobileNav = document.getElementById("site-nav-mobile");
+  const siteLinks = document.getElementById("site-links");
 
   /* ------------------------------
      THEME LOGIC 
@@ -13,16 +13,10 @@
 
     if (!toggleButton) return;
 
-    const icon = toggleButton.querySelector(".theme-toggle-icon");
-    const label = toggleButton.querySelector(".theme-toggle-label");
-
-    if (theme === "light") {
-      if (icon) icon.textContent = "☀️";
-      if (label) label.textContent = "Light";
-    } else {
-      if (icon) icon.textContent = "🌙";
-      if (label) label.textContent = "Dark";
-    }
+    // The icons swap in CSS, based on data-theme
+    const label = theme === "light" ? "Switch to dark theme" : "Switch to light theme";
+    toggleButton.setAttribute("aria-label", label);
+    toggleButton.setAttribute("title", label);
   }
 
   // Default to DARK if nothing is saved
@@ -42,14 +36,14 @@
   /* ------------------------------ 
      MENU TOGGLE LOGIC 
      ------------------------------ */
-  if (navToggle && mobileNav) {
+  if (navToggle && siteLinks) {
     navToggle.addEventListener("click", function () {
       const isOpen = root.classList.toggle("nav-open");
       navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
     });
 
     // Close menu after clicking a link
-    mobileNav.querySelectorAll(".page-link").forEach(function (link) {
+    siteLinks.querySelectorAll(".page-link").forEach(function (link) {
       link.addEventListener("click", function () {
         root.classList.remove("nav-open");
         navToggle.setAttribute("aria-expanded", "false");
@@ -58,36 +52,53 @@
   }
 
   /* ------------------------------
-     CV DOWNLOAD MODAL LOGIC
+     CV DOWNLOAD POPUP LOGIC
      ------------------------------ */
   const cvButton = document.getElementById("cv-button");
-  const cvBackdrop = document.getElementById("cv-modal-backdrop");
+  const cvPopup = document.getElementById("cv-popup");
   const cvConfirm = document.getElementById("cv-confirm");
   const cvCancel = document.getElementById("cv-cancel");
 
-  if (cvButton && cvBackdrop && cvConfirm && cvCancel) {
+  if (cvButton && cvPopup && cvConfirm && cvCancel) {
     const cvUrl = cvButton.dataset.cvUrl;
 
-    function openCvModal() {
-      root.classList.add("cv-open");
-      cvBackdrop.setAttribute("aria-hidden", "false");
+    function setCvPopupOpen(isOpen) {
+      root.classList.toggle("cv-open", isOpen);
+      cvButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
     }
 
-    function closeCvModal() {
-      root.classList.remove("cv-open");
-      cvBackdrop.setAttribute("aria-hidden", "true");
-    }
+    cvButton.addEventListener("click", function () {
+      const isOpen = !root.classList.contains("cv-open");
+      setCvPopupOpen(isOpen);
 
-    cvButton.addEventListener("click", openCvModal);
-    cvCancel.addEventListener("click", closeCvModal);
+      // Only one floating window at a time on phones
+      if (isOpen && navToggle) {
+        root.classList.remove("nav-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      }
+    });
 
-    // Clicking outside modal closes it
-    cvBackdrop.addEventListener("click", function (e) {
-      if (e.target === cvBackdrop) closeCvModal();
+    cvCancel.addEventListener("click", function () {
+      setCvPopupOpen(false);
+    });
+
+    // Clicking outside popup closes it
+    document.addEventListener("click", function (e) {
+      if (!cvButton.contains(e.target) && !cvPopup.contains(e.target)) {
+        setCvPopupOpen(false);
+      }
+    });
+
+    // Escape closes it too
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && root.classList.contains("cv-open")) {
+        setCvPopupOpen(false);
+        cvButton.focus();
+      }
     });
 
     cvConfirm.addEventListener("click", function () {
-      closeCvModal();
+      setCvPopupOpen(false);
 
       if (cvUrl) {
         const link = document.createElement("a");

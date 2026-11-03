@@ -4,7 +4,8 @@ title: "About me!"
 permalink: /about/
 ---
 
-My name is Jamie and i am currently studying game programming at Futuregames in Stockholm Sweden!
+My name is Jamie and I am currently studying game programming at Futuregames in Stockholm, Sweden!
+Right now I'm doing my internship at [Ratter Studios](/projects/ratter/) as Programmer & Tech Lead, working on our game Stockholm1646 and its AI NPC system.
 
 <div class="separator"></div>
 
@@ -17,7 +18,7 @@ player experiences.
 
 <div class="separator"></div>
 
-## Some of my Interest and hobbies ↴
+## Some of my interests and hobbies ↴
 
 - Computer Assembly / Building
 
@@ -33,7 +34,7 @@ player experiences.
 
 <div class="separator"></div>
 
-## Game Development things i use ↴
+## Game development things I use ↴
 
 - C#, C++, JavaScript, XML, HTML, CSS
 
@@ -49,12 +50,14 @@ player experiences.
 
 - Blender
 
-On my main PC / system i do use Linux! (Arch btw!) 
+On my main PC / system I do use Linux! (Arch btw!) 
 
 <div class="separator"></div>
 
 If you'd like to reach out, you can contact me at:  
 - Email: [koflerjamie@gmail.com](mailto:koflerjamie@gmail.com?subject=Portfolio%20contact&body=Hi%20Jamie%2C%0A%0A)
+- GitHub: [GitJamieK](https://github.com/GitJamieK)
+- LinkedIn: [jamie-kofler](https://www.linkedin.com/in/jamie-kofler)
 - Steam: [Jamie](https://steamcommunity.com/id/Jamiek0/)
 
 <div class="separator"></div>

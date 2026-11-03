@@ -4,14 +4,14 @@ title: "Projects"
 permalink: /projects/
 ---
 
-### Stockholm1646
-Cinematic historical RPG set at an inn in 1646 Stockholm.
+### Ratter Studios
+My work on Stockholm1646 and the studio: AI NPCs running locally in Unreal, gameplay systems, playtest tools and the website.
 
-<a class="project-thumb-link" href="/projects/stockholm1646/">
+<a class="project-thumb-link" href="/projects/ratter/">
   <img
     class="project-thumb"
     src="/assets/images/home/stockholm1646/S1646header.jpg"
-    alt="Stockholm1646"
+    alt="Ratter Studios: Stockholm1646"
   />
 </a>
 
