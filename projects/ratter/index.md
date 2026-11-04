@@ -506,13 +506,12 @@ None of this exists without the rest of Ratter. On the code side, that is Lily C
 
 ## Here are some Stockholm1646 images!
 
-![Stockholm1646 key art](/assets/images/projects/stockholm1646/s1646screenshot1.jpg)
-
-![Stockholm1646 Ingrid in the inn](/assets/images/projects/stockholm1646/s1646screenshot2.jpg)
-
-![Stockholm1646 inn interior](/assets/images/projects/stockholm1646/s1646screenshot3.jpg)
-
-![Stockholm1646 Ingrid at the tables](/assets/images/projects/stockholm1646/s1646screenshot4.jpg)
+<div class="gallery">
+{% include figure.html src="/assets/images/projects/stockholm1646/s1646screenshot1.jpg" alt="Stockholm1646 key art" %}
+{% include figure.html src="/assets/images/projects/stockholm1646/s1646screenshot2.jpg" alt="Stockholm1646 Ingrid in the inn" %}
+{% include figure.html src="/assets/images/projects/stockholm1646/s1646screenshot3.jpg" alt="Stockholm1646 inn interior" %}
+{% include figure.html src="/assets/images/projects/stockholm1646/s1646screenshot4.jpg" alt="Stockholm1646 Ingrid at the tables" %}
+</div>
 
 <div class="separator"></div>
 

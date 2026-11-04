@@ -1,0 +1,21 @@
+{%- assign projects = site.data.projects -%}
+{%- if include.featured -%}
+  {%- assign projects = projects | where: "featured", true -%}
+{%- endif -%}
+
+<div class="project-grid">
+  {%- for project in projects %}
+  <a class="project-card" href="{{ project.url | relative_url }}">
+    <img
+      src="{{ project.image | relative_url }}"
+      alt="{{ project.alt | default: project.title | escape }}"
+      loading="lazy"
+      {%- if project.focus %}
+      style="object-position: {{ project.focus }}"
+      {%- endif %}
+    />
+    <h3>{{ project.title | escape }}</h3>
+    <p>{{ project.description | escape }}</p>
+  </a>
+  {%- endfor %}
+</div>

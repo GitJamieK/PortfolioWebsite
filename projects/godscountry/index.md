@@ -8,8 +8,6 @@ permalink: /projects/godscountry/
 
 <div class="separator"></div>
 
-![god's country screenshot 1](/assets/images/projects/godscountry/gcscreenshot1.jpg)
-
 <div class="video-embed">
   <iframe
     src="https://www.youtube.com/embed/MDQkfB08SCc"
@@ -19,41 +17,82 @@ permalink: /projects/godscountry/
     loading="lazy"></iframe>
 </div>
 
-During the development of GP4 / God's Country, I was responsible for all Menu and UI Things. I started off by making the DeathScreen Widget blueprint where I first put a simple text with some simple Restart, and Return to Main Menu buttons. Each button of course has its own text which shows which button is which.
-
-![God's Country WB DeathScreen](/assets/images/projects/godscountry/godscountryImage-000.jpg)
-
-![God's Country DeathScreen](/assets/images/projects/godscountry/godscountryImage-001.jpg)
-
-But then one of our artists made a really cool material that I used and ”animated” with some parameters to make it move once the player dies, so I disabled the ”You Died” text in the canvas and used the material instead. The DeathScreen also has a red half transparent background to really show that the player has died and lost. After the DeathScreen was basically finished I spoke with our PO, and he said that we will have a checkpoint and respawn system, so I implemented a “Resume From Last Checkpoint” button that lets you continue the game from the last checkpoint after dying. If the player has not activated a checkpoint, I also added an error message that displays something along the lines of  “no checkpoint available” and the player will have to continue to the MainMenu. This system also required a button to delete the save file once it has been created, since otherwise the player would have to go into the files and find that specific save file, which can be very annoying to do every single time. From a developer’s perspective, it saves a lot of time when being able to simply delete an old save file while testing the game or debugging, so I added a “Delete save file” button in the pause menu which I will show later.
-
-After the DeathScreen was finished, I continued with the MainMenu, which is probably the most important screen since this is what the player sees right after opening the game. I had a long talk with our PO how we wanted the main menu to function, and we wanted a nice “interactive” UI where the camera moves, first we wanted to make the camera move a lot more in different directions when the player for example presses the options button, the quit button or play button, but we ended up by just having the camera move after the player presses the Play buttons since we decided not to have an option menu since this was unnecessary for our game.
-
-When the player then finally launches the game, they are greeted with the MainMenu, when pressing Play, the camera will smoothly move forward to a “secondary” menu. The Player Then has the option to load the game or quit. When then pressing load game, the player loads in to the actual game level and begins the game. Image of the play and load game logic in blueprint below.
-
-![God's Country play button BP](/assets/images/projects/godscountry/godscountryImage-002.jpg)
-
-![God's Country MainMenu](/assets/images/projects/godscountry/godscountryImage-003.jpg)
-
-One Thing i had problems/challenges with was a thing i had to add after i was basically finished with the UI, and that was making it able for the player to navigate and press the buttons in the UI with a controller/gamepad, this was for some reason very hard to solve and i did not manage to get it working where the player could both navigate the UI with the Dpad as well as press A/X to confirm their choice and “fire” the button. So i tried many different ways to solve it and one was to make an array with all the buttons and the it would call the correct button according to what the player had highlighted with the dpad, but this was not working and hard to get working properly. So the PO and I came to the conclusion that we should just assign different buttons on the controller like A, B, X, Y, Start and Select to the different buttons in the UI, when the player then presses the corresponding button on the controller that shows in the UI it would fire that buttons logic. This is very janky and could be remade properly but we simply ran out of time.
-
-If I had time, I would of course have remade the whole UI and menus to work properly with controller/gamepad navigation and confirmation.
-
-I will also attach an image of my Button logic here since I made a Button_Main Widget Blueprint which designers could just grab and use inside another widget blueprint and have a nice and already setup button to use!
-
-![God's Country Button BP](/assets/images/projects/godscountry/godscountryImage-004.jpg)
-
-After the main menu was finished, I made the Pause Screen, where I made an input action that checks if the player presses start on gamepad/controller or “P” on the keyboard to pause the game. All of the UI and menus are set up with our state machine in our game so when the game is “paused” the state changes to the paused state which disables player input and mutes the sound of the game.
-
-This is where I come back to the save system, here in the pause menu i added a Delete Save File button to easily delete the save file, if there is one, if there is none it will throw an error message! The background of the pause screen is a little blurred to make it look nice and smooth, and gives another hint that the game is actually paused. Here is an attached image.
-
-![God's Country Pause WB](/assets/images/projects/godscountry/godscountryImage-005.jpg)
-
-To go back to the challenges i had in this project, they were the lack of knowledge about UI which i now increased of course and making the UI/Menus work with controller/gamepad correctly. The refections i have to these challenges are that i will continue to learn making nice and interactive UI/menus to keep the player engaged and i would absolutely remake the entire UI and menu system to work smoothly with both gamepad and mouse and keyboard since the way we have it now i am not incredibly satisfied with it. I would absolutely remake it if i had the time for it.
+During the development of GP4 / God's Country, I was responsible for all Menu and UI Things.
 
 <div class="separator"></div>
 
-Retrospective;
+### DeathScreen
+
+I started off by making the DeathScreen Widget blueprint where I first put a simple text with some simple Restart, and Return to Main Menu buttons. Each button of course has its own text which shows which button is which.
+
+<div class="gallery fit">
+{% include figure.html src="/assets/images/projects/godscountry/godscountryImage-000.jpg" caption="WB DeathScreen" %}
+{% include figure.html src="/assets/images/projects/godscountry/godscountryImage-001.jpg" caption="DeathScreen" %}
+</div>
+
+But then one of our artists made a really cool material that I used and “animated” with some parameters to make it move once the player dies, so I disabled the “You Died” text in the canvas and used the material instead. The DeathScreen also has a red half transparent background to really show that the player has died and lost.
+
+<details markdown="1">
+<summary>Checkpoint and respawn system</summary>
+
+After the DeathScreen was basically finished I spoke with our PO, and he said that we will have a checkpoint and respawn system, so I implemented a “Resume From Last Checkpoint” button that lets you continue the game from the last checkpoint after dying. If the player has not activated a checkpoint, I also added an error message that displays something along the lines of “no checkpoint available” and the player will have to continue to the MainMenu. This system also required a button to delete the save file once it has been created, since otherwise the player would have to go into the files and find that specific save file, which can be very annoying to do every single time. From a developer’s perspective, it saves a lot of time when being able to simply delete an old save file while testing the game or debugging, so I added a “Delete save file” button in the pause menu which I will show later.
+
+</details>
+
+### MainMenu
+
+After the DeathScreen was finished, I continued with the MainMenu, which is probably the most important screen since this is what the player sees right after opening the game. I had a long talk with our PO how we wanted the main menu to function, and we wanted a nice “interactive” UI where the camera moves, first we wanted to make the camera move a lot more in different directions when the player for example presses the options button, the quit button or play button, but we ended up by just having the camera move after the player presses the Play buttons since we decided not to have an option menu since this was unnecessary for our game.
+
+When the player then finally launches the game, they are greeted with the MainMenu, when pressing Play, the camera will smoothly move forward to a “secondary” menu. The player then has the option to load the game or quit. When then pressing load game, the player loads in to the actual game level and begins the game. Image of the play and load game logic in blueprint below.
+
+<div class="gallery fit">
+{% include figure.html src="/assets/images/projects/godscountry/godscountryImage-002.jpg" caption="Play button BP" %}
+{% include figure.html src="/assets/images/projects/godscountry/godscountryImage-003.jpg" caption="MainMenu" %}
+</div>
+
+<details markdown="1">
+<summary>Navigating the UI with a controller/gamepad</summary>
+
+One thing I had problems/challenges with was a thing I had to add after I was basically finished with the UI, and that was making it able for the player to navigate and press the buttons in the UI with a controller/gamepad, this was for some reason very hard to solve and I did not manage to get it working where the player could both navigate the UI with the Dpad as well as press A/X to confirm their choice and “fire” the button. So I tried many different ways to solve it and one was to make an array with all the buttons and then it would call the correct button according to what the player had highlighted with the dpad, but this was not working and hard to get working properly. So the PO and I came to the conclusion that we should just assign different buttons on the controller like A, B, X, Y, Start and Select to the different buttons in the UI, when the player then presses the corresponding button on the controller that shows in the UI it would fire that buttons logic. This is very janky and could be remade properly but we simply ran out of time.
+
+If I had time, I would of course have remade the whole UI and menus to work properly with controller/gamepad navigation and confirmation.
+
+</details>
+
+### Button logic
+
+<div class="split" markdown="1">
+<div markdown="1">
+
+I will also attach an image of my Button logic here since I made a `Button_Main` Widget Blueprint which designers could just grab and use inside another widget blueprint and have a nice and already setup button to use!
+
+</div>
+{% include figure.html src="/assets/images/projects/godscountry/godscountryImage-004.jpg" caption="Button BP" %}
+</div>
+
+### Pause Screen
+
+<div class="split" markdown="1">
+<div markdown="1">
+
+After the main menu was finished, I made the Pause Screen, where I made an input action that checks if the player presses start on gamepad/controller or “P” on the keyboard to pause the game. All of the UI and menus are set up with our state machine in our game so when the game is “paused” the state changes to the paused state which disables player input and mutes the sound of the game.
+
+This is where I come back to the save system, here in the pause menu I added a Delete Save File button to easily delete the save file, if there is one, if there is none it will throw an error message! The background of the pause screen is a little blurred to make it look nice and smooth, and gives another hint that the game is actually paused. Here is an attached image.
+
+</div>
+{% include figure.html src="/assets/images/projects/godscountry/godscountryImage-005.jpg" caption="Pause WB" %}
+</div>
+
+### Challenges
+
+To go back to the challenges I had in this project, they were the lack of knowledge about UI which I now increased of course and making the UI/Menus work with controller/gamepad correctly. The reflections I have to these challenges are that I will continue to learn making nice and interactive UI/menus to keep the player engaged and I would absolutely remake the entire UI and menu system to work smoothly with both gamepad and mouse and keyboard since the way we have it now I am not incredibly satisfied with it. I would absolutely remake it if I had the time for it.
+
+<div class="separator"></div>
+
+### Retrospective
+
+<details markdown="1">
+<summary>Retrospective</summary>
 
 Looking back at my work in GP4 / God's Country, I’m very happy with what I made and what I learned. My main job in this project was everything related to menus and UI, like the DeathScreen, MainMenu, and PauseMenu. I didn’t have much experience with UI before, so this was a really good learning experience for me.
 
@@ -69,17 +108,20 @@ Overall, I’m proud of my work but also see what I can do better. I learned a l
 
 As for teamwork, I followed our team contract and worked the hours we agreed on. I usually came in early to start working and stayed focused. Even though some people were absent sometimes, we handled it well and finished the project nicely.
 
+</details>
+
 -Jamie
 
 <div class="separator"></div>
 
 ## Here are additional Images!
 
-![God's Country UI Assets](/assets/images/projects/godscountry/godscountryImage-006.jpg)
-
-![God's Country DeathScreen WB](/assets/images/projects/godscountry/godscountryImage-007.jpg)
-
-![God's Country PauseScreen WB](/assets/images/projects/godscountry/godscountryImage-008.jpg)
+<div class="gallery">
+{% include figure.html src="/assets/images/projects/godscountry/gcscreenshot1.jpg" alt="God's Country screenshot 1" %}
+{% include figure.html src="/assets/images/projects/godscountry/godscountryImage-006.jpg" caption="UI Assets" %}
+{% include figure.html src="/assets/images/projects/godscountry/godscountryImage-007.jpg" caption="DeathScreen WB" %}
+{% include figure.html src="/assets/images/projects/godscountry/godscountryImage-008.jpg" caption="PauseScreen WB" %}
+</div>
 
 <div class="separator"></div>
 

@@ -1,0 +1,15 @@
+<figure class="shot">
+  <a href="{{ include.src | relative_url }}">
+    <img
+      src="{{ include.src | relative_url }}"
+      alt="{{ include.alt | default: include.caption | strip_html | escape }}"
+      loading="lazy"
+      {%- if include.focus %}
+      style="object-position: {{ include.focus }}"
+      {%- endif %}
+    />
+  </a>
+  {%- if include.caption %}
+  <figcaption>{{ include.caption }}</figcaption>
+  {%- endif %}
+</figure>

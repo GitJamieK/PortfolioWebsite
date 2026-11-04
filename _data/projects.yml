@@ -1,0 +1,57 @@
+# Project cards for the Home and Projects pages.
+# featured: true also shows the card on Home.
+# focus: which part of the image stays visible when it is cropped to the card's 16:9 shape.
+
+- title: "Ratter Studios"
+  description: "My work on Stockholm1646 and the studio: AI NPCs running locally in Unreal, gameplay systems, playtest tools and the website."
+  url: /projects/ratter/
+  image: /assets/images/home/stockholm1646/S1646header.jpg
+  alt: "Ratter Studios: Stockholm1646"
+  featured: true
+
+- title: "Hammerwatch 2"
+  description: "Action RPG, Hack and slash story based Dungeon Crawler game."
+  url: /projects/hammerwatch2/
+  image: /assets/images/home/hammerwatch2/HW2header.jpg
+  focus: "right center"
+  featured: true
+
+- title: "Hammerwatch Anniversary Edition"
+  description: "Action, Adventure, RPG, Hack and Slash, Dungeon Crawler game."
+  url: /projects/hammerwatchanniversary/
+  image: /assets/images/home/hammerwatchanniversary/HWAheader.jpg
+  focus: "80% center"
+  featured: true
+
+- title: "Thornbound"
+  description: "Stealth and story driven shooting horror game."
+  url: /projects/thornbound/
+  image: /assets/images/home/thornbound/TBheader.jpg
+  featured: true
+
+- title: "Pixel Purge"
+  description: "Small solo project in C# Unity done over a couple of weeks during a school course."
+  url: /projects/pixelpurge/
+  image: /assets/images/home/pixelpurge/PPheader.jpg
+
+- title: "Eggsile"
+  description: "Cozy puzzle, co-op, platformer game."
+  url: /projects/eggsile/
+  image: /assets/images/home/eggsile/esHeader.jpg
+  focus: "center top"
+
+- title: "Little Sprout"
+  description: "Cozy puzzle, collector, platformer game."
+  url: /projects/littlesprout/
+  image: /assets/images/home/littlesprout/LSheader.jpg
+
+- title: "God's Country"
+  description: "First person stealth, Dark, Puzzle Horror game."
+  url: /projects/godscountry/
+  image: /assets/images/home/godscountry/GCheader.jpg
+
+- title: "Lightspeed"
+  description: "Small group project game made within 1 week during the Game Programming course."
+  url: /projects/lightspeed/
+  image: /assets/images/home/lightspeed/Lightspeedheader.jpg
+  focus: "center top"

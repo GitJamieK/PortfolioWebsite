@@ -110,4 +110,103 @@
       }
     });
   }
+
+  /* ------------------------------
+     IMAGE LIGHTBOX LOGIC
+     ------------------------------ */
+  // Without dialog support the links still open the image on its own
+  const IMAGE_LINKS = ".page-content a[href$='.jpg'], .page-content a[href$='.png']";
+
+  if (document.querySelector(IMAGE_LINKS) && window.HTMLDialogElement) {
+    const lightbox = document.createElement("dialog");
+    lightbox.className = "lightbox";
+    lightbox.setAttribute("aria-label", "Full size image");
+    function lightboxIcon(path) {
+      return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>';
+    }
+
+    lightbox.innerHTML =
+      '<img alt="" />' +
+      '<p class="lightbox-caption"></p>' +
+      '<button type="button" class="lightbox-button lightbox-close" aria-label="Close">' + lightboxIcon("M6 6l12 12M18 6L6 18") + '</button>' +
+      '<button type="button" class="lightbox-button lightbox-prev" aria-label="Previous image">' + lightboxIcon("M15 6l-6 6 6 6") + '</button>' +
+      '<button type="button" class="lightbox-button lightbox-next" aria-label="Next image">' + lightboxIcon("M9 6l6 6-6 6") + '</button>';
+    document.body.appendChild(lightbox);
+
+    const lightboxImage = lightbox.querySelector("img");
+    const lightboxCaption = lightbox.querySelector(".lightbox-caption");
+    const lightboxPrev = lightbox.querySelector(".lightbox-prev");
+    const lightboxNext = lightbox.querySelector(".lightbox-next");
+    let lightboxLinks = [];
+    let lightboxIndex = 0;
+
+    function showLightboxImage(index) {
+      lightboxIndex = (index + lightboxLinks.length) % lightboxLinks.length;
+
+      const link = lightboxLinks[lightboxIndex];
+      const image = link.querySelector("img");
+      const figure = link.closest("figure");
+      const caption = figure ? figure.querySelector("figcaption") : null;
+
+      lightboxImage.src = link.href;
+      lightboxImage.alt = image ? image.alt : "";
+
+      // Figures show their caption if they have one. Plain image links show their alt text.
+      if (figure) {
+        lightboxCaption.textContent = caption ? caption.textContent : "";
+      } else {
+        lightboxCaption.textContent = lightboxImage.alt;
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      const link = e.target.closest(IMAGE_LINKS);
+
+      // Ctrl or middle click still opens a new tab
+      if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+
+      e.preventDefault();
+
+      // Images inside a closed section are skipped when browsing
+      lightboxLinks = Array.from(document.querySelectorAll(IMAGE_LINKS)).filter(function (candidate) {
+        return !candidate.closest("details:not([open])");
+      });
+
+      const hasMany = lightboxLinks.length > 1;
+      lightboxPrev.hidden = !hasMany;
+      lightboxNext.hidden = !hasMany;
+
+      showLightboxImage(lightboxLinks.indexOf(link));
+      root.classList.add("lightbox-open");
+      lightbox.showModal();
+    });
+
+    lightbox.querySelector(".lightbox-close").addEventListener("click", function () {
+      lightbox.close();
+    });
+
+    lightboxPrev.addEventListener("click", function () {
+      showLightboxImage(lightboxIndex - 1);
+    });
+
+    lightboxNext.addEventListener("click", function () {
+      showLightboxImage(lightboxIndex + 1);
+    });
+
+    // Clicking the dark area around the image closes it
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) lightbox.close();
+    });
+
+    lightbox.addEventListener("keydown", function (e) {
+      if (lightboxLinks.length < 2) return;
+      if (e.key === "ArrowLeft") showLightboxImage(lightboxIndex - 1);
+      if (e.key === "ArrowRight") showLightboxImage(lightboxIndex + 1);
+    });
+
+    lightbox.addEventListener("close", function () {
+      root.classList.remove("lightbox-open");
+      lightboxImage.removeAttribute("src");
+    });
+  }
 })();
