@@ -2,6 +2,10 @@
 # featured: true also shows the card on Home.
 # focus: which part of the image stays visible when it is cropped to the card's 16:9 shape.
 
+- title: "Kaboomium"
+  url: /projects/kaboomium/
+  image: /assets/images/home/kaboomium/KBheader.png
+
 - title: "Ratter Studios"
   description: "My work on Stockholm1646 and the studio: AI NPCs running locally in Unreal, gameplay systems, playtest tools and the website."
   url: /projects/ratter/
