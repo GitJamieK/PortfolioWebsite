@@ -5,6 +5,7 @@
 - title: "Kaboomium"
   url: /projects/kaboomium/
   image: /assets/images/home/kaboomium/KBheader.png
+  featured: true
 
 - title: "Ratter Studios"
   description: "My work on Stockholm1646 and the studio: AI NPCs running locally in Unreal, gameplay systems, playtest tools and the website."
@@ -31,7 +32,6 @@
   description: "Stealth and story driven shooting horror game."
   url: /projects/thornbound/
   image: /assets/images/home/thornbound/TBheader.jpg
-  featured: true
 
 - title: "Pixel Purge"
   description: "Small solo project in C# Unity done over a couple of weeks during a school course."
